@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Borana | DevOps & Cloud Consulting</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --surface: #111827;
+            --surface-hover: #1f2937;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #1f2937;
+            --success: #34d399;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 5rem 5% 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            background: var(--accent-glow);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-size: 0.8rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0b0f19;
+        }
+
+        .metrics-bar {
+            max-width: 1100px;
+            margin: 0 auto 5rem;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-card h3 {
+            font-size: 1.85rem;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .section {
+            max-width: 1100px;
+            margin: 0 auto 5rem;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .skills-filter {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: #0b0f19;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tags span {
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        .terminal-window {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .terminal-header {
+            background: #161b22;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-body {
+            padding: 1.25rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #58a6ff;
+        }
+
+        .contact-form {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--text-muted); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0b0f19;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .alert-success {
+            background: rgba(52, 211, 153, 0.15);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <span class="logo-dot"></span>
+            Lucky Borana
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">Overview</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Deployments</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="about">
+        <span class="badge">DevOps Engineer & Systems Specialist</span>
+        <h1>Building Reliable Pipelines & Cloud Infrastructure</h1>
+        <p>{{ years_experience }} years of hands-on experience designing robust CI/CD automation, containerized architectures, and production-grade monitoring systems.</p>
+        <a href="#contact" class="btn btn-primary">Schedule Consultation</a>
+    </header>
+
+    <section class="metrics-bar">
+        <div class="metric-card">
+            <h3>{{ years_experience }}</h3>
+            <p>Years Experience</p>
+        </div>
+        <div class="metric-card">
+            <h3>{{ uptime_metric }}</h3>
+            <p>Targeted Uptime</p>
+        </div>
+        <div class="metric-card">
+            <h3>CI/CD</h3>
+            <p>Automated Pipelines</p>
+        </div>
+        <div class="metric-card">
+            <h3>IaC</h3>
+            <p>Declarative Cloud</p>
+        </div>
+    </section>
+
+    <div class="section">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span style="color: #8b949e; font-size: 0.75rem; margin-left: 0.5rem; font-family: monospace;">bash — lucky@cloud-runner</span>
+            </div>
+            <div class="terminal-body">
+                <div><span style="color: #8b949e;"># Verify deployment state</span></div>
+                <div>$ <span style="color: #f0f6fc;">terraform plan && kubectl get nodes</span></div>
+                <div style="color: var(--success);">✓ Infrastructure: 0 changes needed. State up to date.</div>
+                <div style="color: var(--success);">✓ Cluster Nodes: 4/4 Ready (Control Plane & Workers active)</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" id="skills">
+        <h2 class="section-title">Core Competencies</h2>
+        <div class="skills-filter">
+            <button class="filter-btn active" onclick="filterSkills('all')">All</button>
+            <button class="filter-btn" onclick="filterSkills('ci')">CI/CD & Automation</button>
+            <button class="filter-btn" onclick="filterSkills('cloud')">Cloud & Containers</button>
+            <button class="filter-btn" onclick="filterSkills('iac')">IaC & Scripting</button>
+        </div>
+        <div class="skills-grid" id="skillsContainer">
+            {% for skill in skills %}
+            <div class="skill-pill" data-category="{{ skill.category }}">{{ skill.name }}</div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <h2 class="section-title">Featured Projects & Architecture</h2>
+        <div class="project-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 0.75rem;">{{ project.title }}</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">{{ project.desc }}</p>
+                </div>
+                <div class="tech-tags">
+                    {% for tag in project.tags %}
+                    <span>{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="contact-form">
+            <h3 style="margin-bottom: 1.5rem; text-align: center;">Consulting & Engagement Request</h3>
+            
+            {% if success_message %}
+            <div class="alert-success">
+                {{ success_message }}
+            </div>
+            {% endif %}
+
+            <form action="/inquiry" method="post">
+                <div class="form-group">
+                    <label>Your Name / Organization</label>
+                    <input type="text" name="name" required placeholder="e.g. John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="name@company.com">
+                </div>
+                <div class="form-group">
+                    <label>Engagement Scope</label>
+                    <select name="service_type">
+                        <option value="CI/CD Pipeline Design">CI/CD Pipeline Design</option>
+                        <option value="Cloud Infrastructure Migration (IaC)">Cloud Infrastructure Migration (IaC)</option>
+                        <option value="Kubernetes & Container Orchestration">Kubernetes & Container Orchestration</option>
+                        <option value="General DevOps Advisory">General DevOps Advisory</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Project Details</label>
+                    <textarea name="message" rows="3" placeholder="Brief outline of architecture needs..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem;">
+        &copy; 2026 Consulting by Lucky Borana. Built with Python & FastAPI.
+    </footer>
+
+    <script>
+        function filterSkills(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const pills = document.querySelectorAll('.skill-pill');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            pills.forEach(pill => {
+                if (category === 'all' || pill.getAttribute('data-category') === category) {
+                    pill.style.display = 'inline-block';
+                } else {
+                    pill.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
